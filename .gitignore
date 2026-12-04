@@ -1,0 +1,16 @@
+# 本地项目数据
+.workbuddy/
+
+# 第三方克隆仓库（数据源，不随本仓库分发）
+repos/
+
+# 中间产物（由 parse_notes2.py 生成，数据已内联进 index.html）
+workbench/data.json
+
+# Python
+__pycache__/
+*.pyc
+
+# 系统文件
+.DS_Store
+Thumbs.db

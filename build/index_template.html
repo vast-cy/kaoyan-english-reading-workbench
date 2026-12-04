@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考研英语一阅读精翻工作台</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22sky%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%220%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23eaf7fb%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23d5edf5%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url%28%23sky%29%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%2250%22%20width%3D%2264%22%20height%3D%2214%22%20fill%3D%22%23dfeccb%22%2F%3E%3Crect%20x%3D%2246%22%20y%3D%2234%22%20width%3D%224%22%20height%3D%2216%22%20rx%3D%222%22%20fill%3D%22%238b6a4a%22%2F%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2228%22%20r%3D%2213%22%20fill%3D%22%2346a05f%22%2F%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2232%22%20r%3D%229%22%20fill%3D%22%2346a05f%22%2F%3E%3Ccircle%20cx%3D%2258%22%20cy%3D%2232%22%20r%3D%229%22%20fill%3D%22%2346a05f%22%2F%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2231%22%20r%3D%226%22%20fill%3D%22%233a8a52%22%2F%3E%3Cellipse%20cx%3D%2218%22%20cy%3D%2249%22%20rx%3D%227%22%20ry%3D%222.5%22%20fill%3D%22%23b98a5a%22%2F%3E%3Cpath%20d%3D%22M18%2050%20C10%2042%208%2032%208%2027%20C13%2034%2015%2042%2018%2050%20Z%22%20fill%3D%22%238fdc5f%22%2F%3E%3Cpath%20d%3D%22M18%2050%20C15%2040%2015%2030%2018%2024%20C21%2030%2021%2040%2018%2050%20Z%22%20fill%3D%22%238fdc5f%22%2F%3E%3Cpath%20d%3D%22M18%2050%20C26%2042%2028%2032%2028%2027%20C23%2034%2021%2042%2018%2050%20Z%22%20fill%3D%22%238fdc5f%22%2F%3E%3C%2Fsvg%3E">
+<style>
+  :root{
+    --bg:#f5f6f8; --card:#ffffff; --border:#e7e9ed; --border2:#d4d7dd;
+    --text:#262a30; --text2:#5b6370; --text3:#8a919c;
+    --primary:#3b6fe0; --primary-weak:#eef3fc;
+    --vocab-bg:#fff6dc; --vocab-border:#e9d28b;
+    --keyline:#b9cdf0;
+    --done:#1a9c54; --done-bg:#e8f6ee;
+    --warn:#c7770c;
+    --radius:10px;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--text); font-size:16px; line-height:1.75;
+  }
+  #app{display:flex; flex-direction:column; height:100vh; overflow:hidden;}
+
+  /* ---------- 顶部栏 ---------- */
+  header#topbar{
+    display:flex; align-items:center; gap:14px; padding:10px 16px;
+    background:var(--card); border-bottom:1px solid var(--border); flex:none;
+  }
+  .icon-btn{
+    width:34px; height:34px; flex:none; display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--border2); background:#fff; color:var(--text2); border-radius:8px;
+    cursor:pointer; font-size:16px; transition:all .12s; line-height:1;
+  }
+  .icon-btn:hover{border-color:var(--primary); color:var(--primary); background:var(--primary-weak);}
+  .icon-btn.on{background:var(--primary-weak); color:var(--primary); border-color:var(--primary);}
+  .brand{font-weight:700; font-size:15px; white-space:nowrap; color:var(--text);}
+  .brand .sub{font-weight:400; color:var(--text3); font-size:12px; margin-left:8px;}
+  .progress-wrap{flex:1; min-width:160px; display:flex; align-items:center; gap:10px;}
+  .progress-label{font-size:13px; color:var(--text2); white-space:nowrap;}
+  .progress-label b{color:var(--primary); font-weight:600;}
+  .progress-bar{flex:1; height:6px; background:#e9ecf0; border-radius:99px; overflow:hidden;}
+  .progress-fill{height:100%; width:0; background:linear-gradient(90deg,#5b8def,#3b6fe0); border-radius:99px; transition:width .3s;}
+
+  #main{display:flex; flex:1; min-height:0;}
+
+  /* ---------- 左侧目录（可收起） ---------- */
+  aside#sidebar{
+    width:276px; flex:none; background:var(--card); border-right:1px solid var(--border);
+    overflow:hidden; transition:width .22s ease, border-color .22s ease;
+  }
+  aside#sidebar.collapsed{width:0; border-right-color:transparent;}
+  #sidebar .inner{width:276px; height:100%; overflow-y:auto; padding:10px 8px 24px;}
+  .year-group{margin-bottom:2px;}
+  .year-head{display:flex; align-items:center; justify-content:space-between; padding:8px 10px 4px; font-size:13px; font-weight:600; color:var(--text2); user-select:none; position:sticky; top:0; background:var(--card);}
+  .year-head .cnt{font-weight:500; color:var(--text3); font-size:12px;}
+  .year-head .cnt.ok{color:var(--done);}
+  .passage-item{display:flex; align-items:center; gap:8px; padding:6px 10px; margin:1px 0; border-radius:8px; cursor:pointer; font-size:13px; color:var(--text2); transition:background .12s;}
+  .passage-item:hover{background:var(--bg);}
+  .passage-item.active{background:var(--primary-weak); color:var(--primary); font-weight:600;}
+  .passage-item .flag{width:15px; height:15px; flex:none; border-radius:50%; border:1.5px solid var(--border2); font-size:9px; line-height:12px; text-align:center; color:transparent;}
+  .passage-item.done .flag{background:var(--done); border-color:var(--done); color:#fff;}
+  .passage-item .lbl{flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+
+  /* ---------- 阅读区 ---------- */
+  section#reader{flex:1; min-width:0; display:flex; flex-direction:column; overflow:hidden;}
+  #readerHead{display:flex; align-items:center; gap:12px; padding:12px 22px; background:var(--card); border-bottom:1px solid var(--border); flex:none; flex-wrap:wrap;}
+  .nav-btns{display:flex; gap:6px; flex:none;}
+  button{font:inherit; border:1px solid var(--border2); background:#fff; color:var(--text2); padding:6px 12px; border-radius:8px; cursor:pointer; transition:all .12s; font-size:13px;}
+  button:hover{border-color:var(--primary); color:var(--primary); background:var(--primary-weak);}
+  button:active{transform:translateY(1px);}
+  button.primary{background:var(--primary); color:#fff; border-color:var(--primary);}
+  button.primary:hover{background:#2f5cc7;}
+  button.on{background:var(--primary-weak); color:var(--primary); border-color:var(--primary);}
+  .note-title{flex:1; min-width:180px;}
+  .note-title h1{font-size:16.5px; font-weight:700; line-height:1.45; color:var(--text);}
+  .note-title .meta{font-size:12px; color:var(--text3); margin-top:3px;}
+  .badge{display:inline-block; padding:1px 8px; border-radius:99px; font-size:11px; margin-right:6px;}
+  .badge.year{background:#eef2ff; color:#4f46e5;}
+
+  #readerBody{flex:1; overflow-y:auto; padding:28px 40px 80px; width:100%;}
+  #readerBody .page{max-width:680px; margin:0 auto;}
+
+  /* 段落 */
+  .para{margin:0 0 34px;}
+  .para-h{font-size:12px; font-weight:700; letter-spacing:.04em; color:var(--text3); margin:0 0 14px; text-transform:uppercase;}
+  .para-h::after{content:''; display:block; width:26px; height:2px; background:var(--border2); border-radius:2px; margin-top:6px;}
+
+  /* 句子 */
+  .sent{margin:0 0 18px; padding-left:14px;}
+  .sent.key{border-left:2px solid var(--keyline);}
+  .sent-en{font-size:16px; line-height:1.8; color:var(--text); text-align:justify;}
+  .sent-en .keytag{display:inline-block; font-size:10px; color:#5b7db8; background:#eef3fb; border:1px solid #d6e3f5; border-radius:4px; padding:0 5px; margin-right:7px; vertical-align:1px; font-weight:600; letter-spacing:.02em;}
+  .sent-zh{font-size:14px; line-height:1.75; color:var(--text2); margin-top:6px; padding-left:12px; border-left:2px solid var(--border); text-align:justify;}
+  .sent-zh.hidden{display:none;}
+
+  /* 生词高亮 */
+  .v{background:var(--vocab-bg); color:inherit; padding:0 2px; border-radius:3px; cursor:pointer; border-bottom:1px solid var(--vocab-border); font-weight:600; transition:background .12s;}
+  .v:hover{background:#ffe9b0;}
+  .v.remembered{background:#dcf2e4; border-bottom-color:#7cc79a; color:#14532d;}
+  .v.struggling{background:#fde8d3; border-bottom-color:#f2b077; color:#7c2d12;}
+
+  /* 高亮总开关：关闭后正文生词恢复普通文字，像没做过笔记 */
+  body.no-hl .v,
+  body.no-hl .v.remembered,
+  body.no-hl .v.struggling{background:transparent; border-bottom:none; color:inherit; font-weight:inherit; padding:0; cursor:pointer;}
+  body.no-hl .v:hover{background:#eef1f5; border-radius:2px;}
+  body.no-hl .vocab-chips{display:none;}
+  .hl-btn{display:inline-flex; align-items:center; gap:4px; height:34px; padding:0 12px; flex:none; border:1px solid var(--border2); background:#fff; color:var(--text2); border-radius:8px; cursor:pointer; font-size:13px; transition:all .12s; line-height:1;}
+  .hl-btn:hover{border-color:var(--primary); color:var(--primary); background:var(--primary-weak);}
+  .hl-btn.on{background:var(--primary-weak); color:var(--primary); border-color:var(--primary);}
+
+  /* 生词标签 */
+  .vocab-chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+  .chip{display:inline-flex; align-items:baseline; gap:5px; font-size:12px; background:#fff; border:1px solid var(--border2); border-radius:99px; padding:2px 10px; cursor:pointer; transition:all .12s; color:var(--text2);}
+  .chip:hover{border-color:var(--primary); color:var(--primary);}
+  .chip .w{font-weight:600; color:var(--text);}
+  .chip .d{color:var(--text3);}
+  .chip.remembered{border-color:#7cc79a; background:#f0faf4;}
+  .chip.struggling{border-color:#f2b077; background:#fff7ee;}
+
+  /* 长难句 */
+  .tip-box{margin-top:10px; background:#fafbfc; border:1px solid var(--border); border-radius:8px; padding:10px 14px; font-size:13px; color:var(--text2);}
+  .tip-box summary{cursor:pointer; font-weight:600; color:var(--primary); font-size:12.5px; user-select:none;}
+  .tip-box .tip-body{margin-top:8px; line-height:1.75;}
+  .tip-box .tip-body b{color:var(--text);}
+
+  /* 段落逻辑折叠 */
+  .sec-fold{margin:22px 0 8px; border:1px solid var(--border); border-radius:10px; background:var(--card); overflow:hidden;}
+  .sec-fold summary{padding:11px 16px; cursor:pointer; font-weight:600; font-size:13.5px; color:var(--text); user-select:none; background:#fafbfc;}
+  .sec-fold summary:hover{background:var(--bg);}
+  .sec-fold .sec-body{padding:12px 16px; border-top:1px solid var(--border); font-size:13.5px; color:var(--text2); line-height:1.8; white-space:pre-wrap;}
+
+  .empty-hint{color:var(--text3); text-align:center; padding:60px 20px;}
+
+  /* ---------- 右侧面板（可收起） ---------- */
+  aside#panel{
+    width:330px; flex:none; background:var(--card); border-left:1px solid var(--border);
+    display:flex; flex-direction:column; min-height:0; overflow:hidden;
+    transition:width .22s ease, border-color .22s ease;
+  }
+  aside#panel.collapsed{width:0; border-left-color:transparent;}
+  #panel .inner{width:330px; flex:1; min-height:0; display:flex; flex-direction:column;}
+  .panel-tabs{display:flex; border-bottom:1px solid var(--border); flex:none;}
+  .panel-tabs button{flex:1; border:none; border-bottom:2px solid transparent; border-radius:0; background:transparent; padding:10px 6px; font-size:12.5px; color:var(--text3);}
+  .panel-tabs button.active{color:var(--primary); border-bottom-color:var(--primary); font-weight:600;}
+  .tab-body{flex:1; overflow-y:auto; padding:12px; display:none;}
+  .tab-body.active{display:block;}
+  .vocab-row{display:flex; align-items:center; gap:8px; padding:7px 10px; border-radius:8px; cursor:pointer; font-size:13px; margin-bottom:3px; border:1px solid transparent;}
+  .vocab-row:hover{background:var(--bg);}
+  .vocab-row.sel{background:var(--primary-weak); border-color:#c7dbff;}
+  .vocab-row .w{font-weight:600; color:var(--text); flex:none;}
+  .vocab-row .m{flex:1; color:var(--text3); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .dot{width:8px; height:8px; border-radius:50%; background:#d9dce1; flex:none;}
+  .dot.rem{background:var(--done);} .dot.stru{background:#f0a04a;}
+  #vocabDetail{margin-top:14px; padding-top:12px; border-top:1px solid var(--border);}
+  #vocabDetail .vw{font-size:19px; font-weight:700; color:var(--text);}
+  #vocabDetail .vd{color:var(--text); font-size:14px; margin:6px 0;}
+  .status-btns{display:flex; gap:6px; margin:10px 0;}
+  .status-btns button{flex:1; font-size:12px;}
+  textarea{width:100%; min-height:90px; resize:vertical; font:inherit; font-size:13px; color:var(--text); border:1px solid var(--border2); border-radius:8px; padding:9px 11px; background:#fff;}
+  textarea:focus{outline:none; border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-weak);}
+  .field-label{font-size:12px; color:var(--text3); margin:10px 0 4px; font-weight:600;}
+  .q-item{margin-bottom:16px; padding:11px 13px; border:1px solid var(--border); border-radius:10px;}
+  .q-item .q-stem{font-weight:600; color:var(--text); font-size:13.5px;}
+  .q-item .q-ans{margin-top:6px; font-size:13px;}
+  .q-item .q-ans b{color:var(--primary);}
+  .q-item .q-opt{margin-top:4px; font-size:12.5px; color:var(--text2); white-space:pre-wrap;}
+  .q-item .q-analysis{margin-top:8px; font-size:12.5px; color:var(--text2); white-space:pre-wrap; background:var(--bg); border-radius:8px; padding:8px 10px;}
+  .kbd{display:inline-block; padding:1px 6px; border:1px solid var(--border2); border-radius:5px; font-size:11px; color:var(--text3); background:var(--bg); font-family:monospace;}
+  .hint-bar{font-size:11.5px; color:var(--text3); text-align:center; padding:8px 12px; border-top:1px solid var(--border); background:var(--card); flex:none;}
+
+  /* ---------- 生词本 ---------- */
+  .collect-btn{display:block; width:100%; margin:0 0 10px; padding:8px; font-size:13px; font-weight:600; border-radius:8px; cursor:pointer; transition:all .12s;}
+  .collect-btn.off{border:1.5px dashed var(--primary); color:var(--primary); background:var(--primary-weak);}
+  .collect-btn.off:hover{background:#dfe9fb;}
+  .collect-btn.on{border:1.5px solid var(--warn); color:var(--warn); background:#fff4e6;}
+  .wb-count{font-size:12.5px; color:var(--text2); margin-bottom:10px;}
+  .wb-count b{color:var(--primary);}
+  .wb-toolbar{display:flex; gap:6px; margin-bottom:12px; flex-wrap:wrap;}
+  .wb-toolbar button{font-size:12px;}
+  .wb-toolbar button.primary{background:var(--primary); color:#fff; border-color:var(--primary);}
+  .wb-item{border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:10px; background:#fff;}
+  .wb-item .wb-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .wb-item .wb-w{font-weight:700; font-size:14px; color:var(--text);}
+  .wb-item .wb-tag{font-size:10px; padding:1px 6px; border-radius:99px; border:1px solid var(--border2); color:var(--text3);}
+  .wb-item .wb-d{font-size:13px; color:var(--text); margin:5px 0 2px; line-height:1.6;}
+  .wb-item .wb-src{display:flex; flex-wrap:wrap; gap:4px; margin-top:4px;}
+  .wb-item .wb-src .src{font-size:11px; color:var(--primary); cursor:pointer; padding:1px 7px; border-radius:99px; background:var(--primary-weak);}
+  .wb-item .wb-src .src:hover{background:#dfe9fb;}
+  .wb-item .wb-note{font-size:12.5px; color:var(--text2); margin-top:6px; padding:6px 8px; background:var(--bg); border-radius:6px; white-space:pre-wrap; line-height:1.6;}
+  .wb-item .wb-foot{display:flex; align-items:center; justify-content:flex-end; margin-top:4px;}
+  .wb-item .wb-remove{font-size:11px; color:var(--text3); cursor:pointer; background:none; border:none; padding:2px 4px;}
+  .wb-item .wb-remove:hover{color:var(--warn);}
+
+  /* ---------- 历史记录 ---------- */
+  .his-item{display:flex; align-items:center; gap:10px; border:1px solid var(--border); border-radius:10px; padding:10px 12px; margin-bottom:8px; background:#fff; cursor:pointer; transition:all .12s;}
+  .his-item:hover{border-color:var(--primary); background:var(--primary-weak);}
+  .his-num{flex:none; width:22px; height:22px; border-radius:50%; background:var(--primary-weak); color:var(--primary); font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center;}
+  .his-main{flex:1; min-width:0;}
+  .his-title{font-size:13px; color:var(--text); font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .his-time{font-size:11.5px; color:var(--text3); margin-top:2px;}
+
+  /* ---------- 选词浮动添加 / 词弹窗 / 释义输入 ---------- */
+  #floatAddBtn{position:fixed; z-index:1000; display:none; background:var(--primary); color:#fff; border:none; padding:5px 12px; border-radius:99px; font-size:12.5px; cursor:pointer; box-shadow:0 3px 12px rgba(22,72,160,.28); white-space:nowrap;}
+  #floatAddBtn:hover{background:#2f5cc7;}
+  #popover{position:fixed; z-index:1001; width:220px; background:#fff; border:1px solid var(--border2); border-radius:10px; box-shadow:0 6px 24px rgba(16,24,40,.16); padding:12px 14px;}
+  #popover .pop-word{font-size:17px; font-weight:700; color:var(--text);}
+  #popover .pop-d{font-size:13px; color:var(--text2); margin:6px 0 10px; line-height:1.6;}
+  #popover .pop-add{width:100%; padding:7px; font-size:13px; font-weight:600; border-radius:8px; cursor:pointer;}
+  #popover .pop-add.added{background:var(--done-bg); color:var(--done); border:1.5px solid #7cc79a;}
+  #popover .pop-meaning{width:100%; padding:5px; margin-bottom:6px; font-size:12px; color:var(--primary); background:var(--primary-weak); border:1px dashed var(--primary); border-radius:6px; cursor:pointer;}
+  #meaningModal{position:fixed; inset:0; z-index:1002; display:none;}
+  #meaningModal .modal-mask{position:absolute; inset:0; background:rgba(20,26,34,.4);}
+  #meaningModal .modal-card{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:340px; background:#fff; border-radius:12px; padding:20px; box-shadow:0 12px 40px rgba(16,24,40,.25);}
+  #meaningModal .modal-title{font-size:14px; font-weight:700; color:var(--text);}
+  #meaningModal .modal-word{font-size:20px; font-weight:700; color:var(--primary); margin:8px 0 12px;}
+  #meaningModal input{width:100%; padding:9px 11px; border:1px solid var(--border2); border-radius:8px; font:inherit; font-size:14px; color:var(--text);}
+  #meaningModal input:focus{outline:none; border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-weak);}
+  #meaningModal .modal-actions{display:flex; gap:8px; margin-top:14px; justify-content:flex-end;}
+  #meaningModal .modal-hint{font-size:11.5px; color:var(--text3); margin-top:10px; line-height:1.6;}
+  .wb-meaning{font-size:11px; color:var(--primary); cursor:pointer; background:none; border:none; padding:2px 4px;}
+  .wb-meaning:hover{color:#2f5cc7; text-decoration:underline;}
+  #toast{position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:rgba(31,35,40,.92); color:#fff; padding:9px 18px; border-radius:8px; font-size:13px; opacity:0; pointer-events:none; transition:all .25s; z-index:999;}
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <button id="toggleSidebarBtn" class="icon-btn on" title="收起/展开目录">☰</button>
+    <div class="brand">精翻工作台<span class="sub">考研英语一 · 2005–2026</span></div>
+    <div class="progress-wrap">
+      <span class="progress-label">已完成 <b id="doneCount">0</b>/<span id="totalCount">88</span></span>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <button id="toggleHlBtn" class="hl-btn on" title="显示/隐藏生词高亮（H）">高亮</button>
+    <button id="togglePanelBtn" class="icon-btn on" title="收起/展开工具面板">◫</button>
+  </header>
+
+  <div id="main">
+    <aside id="sidebar"><div class="inner"><div id="yearList"></div></div></aside>
+
+    <section id="reader">
+      <div id="readerHead">
+        <div class="nav-btns">
+          <button id="prevBtn" title="快捷键 ←">← 上一篇</button>
+          <button id="nextBtn" title="快捷键 →">下一篇 →</button>
+        </div>
+        <div class="note-title">
+          <h1 id="noteTitle">加载中…</h1>
+          <div class="meta" id="noteMeta"></div>
+        </div>
+        <div class="nav-btns">
+          <button id="toggleZh" class="on">隐藏精译</button>
+          <button id="markDone" class="primary">标记完成</button>
+        </div>
+      </div>
+      <div id="readerBody"><div class="page" id="page"></div></div>
+    </section>
+
+    <aside id="panel">
+      <div class="inner">
+        <div class="panel-tabs">
+          <button class="active" data-tab="vocab">生词</button>
+          <button data-tab="wordbook">生词本</button>
+          <button data-tab="history">历史</button>
+          <button data-tab="quiz">题目</button>
+          <button data-tab="note">笔记</button>
+        </div>
+        <div id="vocabTab" class="tab-body active">
+          <div id="vocabList"></div>
+          <div id="vocabDetail"></div>
+        </div>
+        <div id="wordbookTab" class="tab-body"><div id="wordbookBox"></div></div>
+        <div id="quizTab" class="tab-body"><div id="quizList"></div></div>
+        <div id="noteTab" class="tab-body">
+          <div class="field-label">记录这一篇的心得、错因、下次重点（自动保存）</div>
+          <textarea id="noteArea" placeholder="例如：第 3 题错了，没抓住 whether...or... 并列主语从句……"></textarea>
+        </div>
+        <div id="historyTab" class="tab-body"><div id="historyBox"></div></div>
+      </div>
+    </aside>
+  </div>
+  <div class="hint-bar">
+    划选英文词可加生词 · 点击高亮词看释义 · <span class="kbd">←</span><span class="kbd">→</span> 切篇 · <span class="kbd">T</span> 精译 · <span class="kbd">H</span> 高亮开关 · 进度自动保存在本机
+  </div>
+</div>
+
+<script>
+window.NOTES_DATA = __DATA__;
+
+(function(){
+  const NOTES = (window.NOTES_DATA && window.NOTES_DATA.notes) || [];
+  const STORE_KEY = 'kaoyan_reading_workbench_v3';
+  const TOTAL = NOTES.length;
+
+  let state = loadState();
+  let curIndex = restoreIndex();
+  let selWord = null;
+  let showZh = state.ui.showZh !== false;
+
+  function defaultState(){ return { completed:{}, noteNotes:{}, vocabNotes:{}, wordbook:[], customWords:{}, lastNote:null, ui:{sidebar:true, panel:true, highlight:true, showZh:true} }; }
+  // 兼容旧版本存储：若无 wordbook 字段则补上
+  function migrateState(s){
+    if(!Array.isArray(s.wordbook)) s.wordbook = [];
+    if(!s.customWords || typeof s.customWords !== 'object') s.customWords = {};
+    // 旧版 completed 存布尔值 true，迁移为完成时间戳（保留旧进度不丢失）
+    if(s.completed){ for(const k in s.completed){ if(s.completed[k] === true) s.completed[k] = Date.now(); } }
+    return s;
+  }
+  function loadState(){
+    try{ const raw = localStorage.getItem(STORE_KEY); if(raw){ const o = JSON.parse(raw); return migrateState(Object.assign(defaultState(), o, {ui:Object.assign(defaultState().ui, o.ui)})); } }catch(e){}
+    return defaultState();
+  }
+  function restoreIndex(){
+    if(state.lastNote){ const i = NOTES.findIndex(n => n.id === state.lastNote); if(i >= 0) return i; }
+    return 0;
+  }
+  function saveState(){
+    state.lastNote = NOTES[curIndex] ? NOTES[curIndex].id : null;
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+  }
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function normWord(w){ return String(w).toLowerCase().replace(/[\s\u2019']+/g,'').replace(/[()]/g,''); }
+  function vKey(word){ return normWord(word) || word; }
+  function getVState(word){ return state.vocabNotes[vKey(word)] || null; }
+  function setVState(word, patch){
+    const k = vKey(word);
+    const cur = state.vocabNotes[k] || {};
+    state.vocabNotes[k] = Object.assign({}, cur, patch);
+    saveState();
+  }
+  function escapeRegExp(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+
+  // 汇总本篇生词（去重）
+  function collectVocab(note){
+    const map = {};
+    (note.paragraphs||[]).forEach(p => (p.sentences||[]).forEach(s => (s.vocab||[]).forEach(v => {
+      const k = vKey(v.w);
+      if(!map[k]) map[k] = { w: v.w, d: v.d };
+    })));
+    return Object.values(map);
+  }
+
+  // 全局词索引：词 -> { w, d, sources:[{year,passage,id,idx}] }
+  let WORD_INDEX = null;
+  function buildWordIndex(){
+    const idx = {};
+    NOTES.forEach((n, i) => {
+      (n.paragraphs||[]).forEach(p => (p.sentences||[]).forEach(s => (s.vocab||[]).forEach(v => {
+        const k = vKey(v.w);
+        if(!idx[k]) idx[k] = { w: v.w, d: v.d, sources: [] };
+        const srcKey = n.id;
+        if(!idx[k].sources.find(x => x.id === srcKey)){
+          idx[k].sources.push({ year: n.year, passage: n.passage, id: n.id, idx: i });
+        }
+      })));
+    });
+    WORD_INDEX = idx;
+    return idx;
+  }
+
+  /* ---------- 生词本 ---------- */
+  function inWordbook(word){ return state.wordbook.indexOf(vKey(word)) >= 0; }
+  function toggleWordbook(word){
+    const k = vKey(word);
+    const i = state.wordbook.indexOf(k);
+    if(i >= 0) state.wordbook.splice(i, 1);
+    else state.wordbook.push(k);
+    saveState();
+    renderArticle(); // 生词本变化后，正文里这些词立即高亮/取消高亮
+  }
+
+  // 统一「加入生词本」入口：词库命中自动带释义+来源；词库外词记录当前篇来源并提示补释义
+  function addWordToBook(rawWord){
+    const w = String(rawWord||'').trim();
+    if(!w){ return; }
+    const k = vKey(w);
+    if(inWordbook(w)){
+      toast(`「${w}」已经在生词本里了`);
+      return;
+    }
+    const info = WORD_INDEX[k];
+    const note = NOTES[curIndex];
+    if(!info){
+      if(!state.customWords[k]){
+        state.customWords[k] = { w: w, d: '', sources: [] };
+      }
+      const src = { year: note.year, passage: note.passage, id: note.id, idx: curIndex };
+      if(!state.customWords[k].sources.find(x=>x.id===src.id)){
+        state.customWords[k].sources.push(src);
+      }
+    }
+    toggleWordbook(w);
+    saveState();
+    renderWordbook();
+    if(info){
+      toast(`已加入生词本：${info.w}${info.d ? ' · ' + info.d : ''}`);
+    } else {
+      toast(`已加入「${w}」（来源 ${note.year}P${note.passage}）`);
+      promptCustomMeaning(w);
+    }
+  }
+
+  function promptCustomMeaning(w){
+    const k = vKey(w);
+    let modal = document.getElementById('meaningModal');
+    if(!modal){
+      modal = document.createElement('div');
+      modal.id = 'meaningModal';
+      modal.innerHTML = `
+        <div class="modal-mask"></div>
+        <div class="modal-card">
+          <div class="modal-title">这个词还没收录释义，补一个吧（可跳过）</div>
+          <div class="modal-word" id="modalWord"></div>
+          <input id="modalInput" placeholder="例如：n. 成功；上岸" />
+          <div class="modal-hint">来源已自动记到当前篇；补一次，以后再遇到这个词就有释义了。</div>
+          <div class="modal-actions">
+            <button id="modalSkip">先跳过</button>
+            <button id="modalSave" class="primary">保存释义</button>
+          </div>
+        </div>`;
+      document.body.appendChild(modal);
+    }
+    const cur = state.customWords[k] ? (state.customWords[k].d || '') : '';
+    document.getElementById('modalWord').textContent = w;
+    document.getElementById('modalInput').value = cur;
+    modal.style.display = 'block';
+    const inp = document.getElementById('modalInput');
+    inp.focus();
+    document.getElementById('modalSave').onclick = function(){
+      const v = inp.value.trim();
+      if(v && state.customWords[k]){ state.customWords[k].d = v; saveState(); renderWordbook(); toast('释义已保存'); }
+      modal.style.display = 'none';
+    };
+    document.getElementById('modalSkip').onclick = function(){ modal.style.display = 'none'; };
+    document.getElementById('modalInput').onkeydown = function(e){ if(e.key==='Enter'){ document.getElementById('modalSave').click(); } };
+    document.querySelector('#meaningModal .modal-mask').onclick = function(){ modal.style.display = 'none'; };
+  }
+  // 生词本完整条目（含释义 + 来源 + 笔记/状态）
+  function wordbookEntries(){
+    if(!WORD_INDEX) buildWordIndex();
+    return state.wordbook.map(k => {
+      const info = WORD_INDEX[k];
+      const custom = state.customWords[k];
+      let w = k, d = '', sources = [], isCustom = false;
+      if(info){ w = info.w; d = info.d; sources = info.sources.slice(); }
+      if(custom){
+        if(!info) w = custom.w;
+        if(!d) d = custom.d;
+        if(!info) sources = (custom.sources||[]).slice();
+        else (custom.sources||[]).forEach(cs => { if(!sources.find(x=>x.id===cs.id)) sources.push(cs); });
+      }
+      if(!info) isCustom = true;
+      const st = state.vocabNotes[k] || {};
+      return {
+        k, w, d, sources, isCustom,
+        status: st.status || '', note: st.note || ''
+      };
+    });
+  }
+  function renderWordbook(){
+    const box = document.getElementById('wordbookBox');
+    const entries = wordbookEntries();
+    if(!entries.length){
+      box.innerHTML = '<div class="empty-hint" style="padding:30px 16px">生词本还是空的。<br>在阅读中点击不会的词，再点「☆ 加入生词本」收藏到这里。</div>';
+      return;
+    }
+    let html = `<div class="wb-count">共 <b>${entries.length}</b> 个生词</div>`;
+    html += `<div class="wb-toolbar">
+      <button id="wbCopy" class="primary">复制清单</button>
+      <button id="wbDownload">下载 .md</button>
+      <button id="wbMail">发送到邮箱</button>
+    </div>`;
+    entries.forEach(e => {
+      const tag = e.status === 'remembered' ? '<span class="wb-tag" style="color:var(--done);border-color:#7cc79a">已记住</span>'
+        : e.status === 'struggling' ? '<span class="wb-tag" style="color:var(--warn);border-color:#f2b077">还生疏</span>' : '';
+      const customTag = e.isCustom ? '<span class="wb-tag">自选词</span>' : '';
+      const srcs = e.sources.map(s => `<span class="src" data-i="${s.idx}">${s.year}P${s.passage}</span>`).join('');
+      html += `<div class="wb-item">
+        <div class="wb-head"><span class="wb-w">${esc(e.w)}</span>${tag}${customTag}</div>
+        ${e.d ? `<div class="wb-d">${esc(e.d)}</div>` : `<div class="wb-d" style="color:var(--text3)">（暂无释义）</div>`}
+        ${e.note ? `<div class="wb-note">📝 ${esc(e.note)}</div>` : ''}
+        ${srcs ? `<div class="wb-src">${srcs}</div>` : ''}
+        <div class="wb-foot">
+          ${!e.d ? `<button class="wb-meaning" data-w="${esc(e.w)}">补释义</button>` : ''}
+          <button class="wb-remove" data-w="${esc(e.w)}">移出</button>
+        </div>
+      </div>`;
+    });
+    box.innerHTML = html;
+    // 事件绑定
+    document.getElementById('wbCopy').addEventListener('click', ()=>copyWordbook());
+    document.getElementById('wbDownload').addEventListener('click', ()=>downloadWordbook());
+    document.getElementById('wbMail').addEventListener('click', ()=>mailWordbook());
+    box.querySelectorAll('.src').forEach(el=>{
+      el.addEventListener('click', ()=>{ goTo(parseInt(el.dataset.i, 10)); });
+    });
+    box.querySelectorAll('.wb-remove').forEach(el=>{
+      el.addEventListener('click', ()=>{
+        toggleWordbook(el.dataset.w);
+        renderWordbook();
+        renderVocabDetail();
+      });
+    });
+    box.querySelectorAll('.wb-meaning').forEach(el=>{
+      el.addEventListener('click', ()=>{ promptCustomMeaning(el.dataset.w); });
+    });
+  }
+
+  function wordbookAsMarkdown(){
+    const entries = wordbookEntries();
+    const now = new Date();
+    const pad = n => String(n).padStart(2, '0');
+    const date = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+    let md = `# 考研英语一生词本\n\n`;
+    md += `> 共 ${entries.length} 个词 · 整理于 ${date}\n\n`;
+    entries.forEach((e, i) => {
+      md += `**${i+1}. ${e.w}**\n`;
+      if(e.d) md += `- 释义：${e.d}\n`;
+      if(e.status === 'remembered') md += `- 状态：已记住\n`;
+      else if(e.status === 'struggling') md += `- 状态：还生疏\n`;
+      if(e.note) md += `- 笔记：${e.note}\n`;
+      const srcs = e.sources.map(s => `${s.year}P${s.passage}`).join('、');
+      if(srcs) md += `- 来源：${srcs}\n`;
+      md += `\n`;
+    });
+    return md;
+  }
+
+  function copyWordbook(){
+    const md = wordbookAsMarkdown();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(md).then(()=>toast('已复制到剪贴板')).catch(()=>fallbackCopy(md));
+    } else fallbackCopy(md);
+  }
+  function fallbackCopy(text){
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.left='-9999px'; ta.style.top='0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, ta.value.length);
+    let ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    toast(ok ? '已复制到剪贴板' : '复制失败，请手动全选复制');
+  }
+  function downloadWordbook(){
+    const md = wordbookAsMarkdown();
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = '考研英语一生词本.md';
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast('已下载生词本.md');
+  }
+  function mailWordbook(){
+    const md = wordbookAsMarkdown();
+    if(md.length > 4000){
+      toast('生词较多，邮件正文可能被截断，建议用「复制清单」或「下载 .md」');
+      return;
+    }
+    const subject = encodeURIComponent('考研英语一生词本');
+    const body = encodeURIComponent(md);
+    const link = document.createElement('a');
+    link.href = `mailto:2639017226@qq.com?subject=${subject}&body=${body}`;
+    document.body.appendChild(link); link.click();
+    document.body.removeChild(link);
+    toast('已唤起邮件程序。若电脑没配邮件客户端，请改用「复制清单」');
+  }
+  function toast(msg){
+    let t = document.getElementById('toast');
+    if(!t){
+      t = document.createElement('div');
+      t.id = 'toast';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(()=>t.classList.remove('show'), 2000);
+  }
+
+  // 合并真题标注词 + 生词本词，作为本句的高亮/标签词源
+  function collectHighlightVocab(s){
+    const map = {};
+    (s.vocab||[]).forEach(v => { map[vKey(v.w)] = { w: v.w, d: v.d }; });
+    if(state.wordbook && state.wordbook.length){
+      state.wordbook.forEach(k => {
+        const info = WORD_INDEX[k];
+        const custom = state.customWords[k];
+        const w = (info && info.w) || (custom && custom.w) || k;
+        if(w && !map[vKey(w)]){
+          const re = new RegExp('(?<![A-Za-z])' + escapeRegExp(w) + '(?![A-Za-z])', 'i');
+          if(re.test(s.en || '')){
+            map[vKey(w)] = { w: w, d: (info && info.d) || (custom && custom.d) || '' };
+          }
+        }
+      });
+    }
+    return Object.values(map);
+  }
+  function renderSentence(s){
+    const vocab = collectHighlightVocab(s);
+    const enHtml = highlightSentence(s.en, vocab);
+    const keyTag = s.key ? '<span class="keytag">考点</span>' : '';
+    let html = `<div class="sent ${s.key?'key':''}">`;
+    html += `<div class="sent-en">${keyTag}${enHtml}</div>`;
+    if(s.zh) html += `<div class="sent-zh ${showZh?'':'hidden'}">${esc(s.zh)}</div>`;
+    if(vocab.length){
+      html += `<div class="vocab-chips">` + vocab.map(v => {
+        const st = getVState(v.w);
+        const cls = st && st.status==='remembered' ? 'remembered' : (st && st.status==='struggling' ? 'struggling' : '');
+        return `<span class="chip ${cls}" data-w="${esc(v.w)}"><span class="w">${esc(v.w)}</span><span class="d">${esc(v.d)}</span></span>`;
+      }).join('') + `</div>`;
+    }
+    if(s.tip){
+      html += `<details class="tip-box"><summary>长难句拆解</summary><div class="tip-body">${renderTip(s.tip)}</div></details>`;
+    }
+    html += `</div>`;
+    return html;
+  }
+
+  function highlightSentence(en, vocab){
+    let s = esc(en);
+    if(!vocab || !vocab.length) return s;
+    const phrases = [...new Set(vocab.map(v=>v.w))].sort((a,b)=>b.length-a.length);
+    const tokenToRaw = [];
+    let ci = 0;
+    phrases.forEach(p => {
+      const pe = esc(p);
+      if(!pe) return;
+      const re = new RegExp('(?<![A-Za-z])' + escapeRegExp(pe) + '(?![A-Za-z])', 'gi');
+      s = s.replace(re, function(m){
+        const tk = `\u0001${ci}\u0001`;
+        tokenToRaw[ci] = p;
+        ci++;
+        return tk;
+      });
+    });
+    s = s.replace(/\u0001(\d+)\u0001/g, function(m, idx){
+      const raw = tokenToRaw[+idx];
+      const st = getVState(raw);
+      const cls = st && st.status==='remembered' ? 'remembered' : (st && st.status==='struggling' ? 'struggling' : '');
+      return `<span class="v ${cls}" data-w="${esc(raw)}">${esc(raw)}</span>`;
+    });
+    return s;
+  }
+  function renderTip(tip){
+    return esc(tip).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
+  }
+
+  function renderArticle(){
+    const note = NOTES[curIndex];
+    const page = document.getElementById('page');
+    if(!note){ page.innerHTML = '<div class="empty-hint">暂无数据</div>'; return; }
+    const vocab = collectVocab(note);
+    document.getElementById('noteTitle').textContent = `${note.year} 年 Passage ${note.passage}${note.topic?' · '+note.topic:''}`;
+    document.getElementById('noteMeta').innerHTML =
+      `<span class="badge year">${note.year} 年英语一</span>` +
+      `<span>${note.paragraphs.length} 段 · ${vocab.length} 个生词 · ${note.questions.length} 题</span>`;
+    document.getElementById('markDone').textContent = state.completed[note.id] ? '✓ 已完成' : '标记完成';
+    document.getElementById('markDone').classList.toggle('on', !!state.completed[note.id]);
+
+    let html = '';
+    (note.paragraphs||[]).forEach(p => {
+      html += `<div class="para"><div class="para-h">Paragraph ${p.idx}</div>`;
+      (p.sentences||[]).forEach(s => { html += renderSentence(s); });
+      html += `</div>`;
+    });
+    if(note.logic){
+      html += `<details class="sec-fold"><summary>段落逻辑与核心表达</summary><div class="sec-body">${esc(note.logic)}</div></details>`;
+    }
+    page.innerHTML = html;
+    updateProgress();
+  }
+
+  function renderVocabPanel(){
+    const note = NOTES[curIndex];
+    const list = document.getElementById('vocabList');
+    const vocab = collectVocab(note);
+    if(!vocab.length){
+      list.innerHTML = '<div class="empty-hint" style="padding:20px">本篇暂无生词</div>';
+      document.getElementById('vocabDetail').innerHTML = '';
+      return;
+    }
+    let html = '';
+    vocab.forEach(v => {
+      const st = getVState(v.w);
+      const dotCls = st && st.status==='remembered' ? 'rem' : (st && st.status==='struggling' ? 'stru' : '');
+      const sel = selWord && normWord(selWord)===normWord(v.w) ? 'sel' : '';
+      html += `<div class="vocab-row ${sel}" data-w="${esc(v.w)}"><span class="dot ${dotCls}"></span><span class="w">${esc(v.w)}</span><span class="m">${esc(v.d)}</span></div>`;
+    });
+    list.innerHTML = html;
+    renderVocabDetail();
+  }
+  function renderVocabDetail(){
+    const note = NOTES[curIndex];
+    const box = document.getElementById('vocabDetail');
+    if(!selWord){ box.innerHTML = '<div class="field-label" style="margin-top:0">点击文中高亮词或上方生词查看详情并记笔记</div>'; return; }
+    const vocab = collectVocab(note);
+    const v = vocab.find(x => normWord(x.w)===normWord(selWord));
+    const st = getVState(selWord);
+    const status = st ? st.status : '';
+    box.innerHTML = `
+      <div class="vw">${esc(selWord)}</div>
+      ${v && v.d ? `<div class="vd">${esc(v.d)}</div>` : '<div class="vd" style="color:var(--text3)">（暂无释义，可自己写笔记）</div>'}
+      <button class="collect-btn ${inWordbook(selWord)?'on':'off'}" id="collectBtn">${inWordbook(selWord)?'★ 已在生词本（点击移除）':'☆ 加入生词本'}</button>
+      <div class="status-btns">
+        <button class="${status==='remembered'?'on':''}" data-status="remembered">✓ 记住了</button>
+        <button class="${status==='struggling'?'on':''}" data-status="struggling">△ 还生疏</button>
+        <button data-status="clear">清除</button>
+      </div>
+      <div class="field-label">我的笔记（自动保存，跨篇共享这个词）</div>
+      <textarea id="vocabNoteArea" placeholder="记下词根、易混词、记忆技巧……">${st&&st.note?esc(st.note):''}</textarea>
+    `;
+    document.getElementById('collectBtn').addEventListener('click', ()=>{
+      if(inWordbook(selWord)){
+        toggleWordbook(selWord);
+        renderVocabDetail();
+        renderWordbook();
+      } else {
+        addWordToBook(selWord);
+        renderVocabDetail();
+      }
+    });
+    const area = document.getElementById('vocabNoteArea');
+    area.addEventListener('input', debounce(()=>{ setVState(selWord, { note: area.value }); updateStats(); }, 300));
+    box.querySelectorAll('.status-btns button').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const st2 = b.dataset.status;
+        if(st2==='clear') setVState(selWord, { status:'' });
+        else setVState(selWord, { status: st2 });
+        renderArticle(); renderVocabPanel();
+      });
+    });
+  }
+  function selectWord(word){
+    selWord = word;
+    renderVocabPanel();
+  }
+
+  function renderQuiz(){
+    const note = NOTES[curIndex];
+    const box = document.getElementById('quizList');
+    if(!note || !note.questions.length){ box.innerHTML = '<div class="empty-hint" style="padding:20px">本篇暂无题目解析</div>'; return; }
+    box.innerHTML = note.questions.map(q => `
+      <div class="q-item">
+        <div class="q-stem">Q${q.no}. ${esc(q.stem)}</div>
+        <div class="q-ans">答案：<b>${esc(q.answer)}</b></div>
+        ${q.options?`<div class="q-opt">${esc(q.options)}</div>`:''}
+        ${q.analysis?`<div class="q-analysis">${esc(q.analysis)}</div>`:''}
+      </div>
+    `).join('');
+  }
+
+  function updateProgress(){
+    const done = Object.keys(state.completed).filter(id => state.completed[id] && NOTES.some(n=>n.id===id)).length;
+    document.getElementById('doneCount').textContent = done;
+    document.getElementById('totalCount').textContent = TOTAL;
+    document.getElementById('progressFill').style.width = (TOTAL? (done/TOTAL*100):0) + '%';
+    updateStats();
+  }
+  function updateStats(){
+    let cnt = 0;
+    for(const k in state.vocabNotes){ const m = state.vocabNotes[k]; if(m.note && m.note.trim()) cnt++; }
+  }
+
+  function fmtTime(ts){
+    const d = new Date(ts);
+    const pad = n => String(n).padStart(2, '0');
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+  function renderHistory(){
+    const box = document.getElementById('historyBox');
+    const items = [];
+    NOTES.forEach((n, i) => {
+      const ts = state.completed[n.id];
+      if(ts) items.push({ n, i, ts });
+    });
+    items.sort((a,b)=>b.ts-a.ts);
+    if(!items.length){
+      box.innerHTML = '<div class="empty-hint" style="padding:30px 16px">还没有完成记录。<br>读完一篇后点顶部「标记完成」，这里会按时间记下你看完的每一篇。</div>';
+      return;
+    }
+    let html = `<div class="wb-count">已完成 <b>${items.length}</b> 篇</div>`;
+    items.forEach((o, idx) => {
+      html += `<div class="his-item" data-i="${o.i}">
+        <div class="his-num">${idx+1}</div>
+        <div class="his-main">
+          <div class="his-title">${o.n.year} 年 Passage ${o.n.passage}${o.n.topic?' · '+esc(o.n.topic):''}</div>
+          <div class="his-time">${fmtTime(o.ts)}</div>
+        </div>
+      </div>`;
+    });
+    box.innerHTML = html;
+    box.querySelectorAll('.his-item').forEach(el=>{
+      el.addEventListener('click', ()=>{ goTo(parseInt(el.dataset.i, 10)); });
+    });
+  }
+
+  function renderSidebar(){
+    const byYear = {};
+    NOTES.forEach((n,i) => { const y = n.year||0; (byYear[y]=byYear[y]||[]).push({n,i}); });
+    const years = Object.keys(byYear).sort((a,b)=>a-b);
+    let html = '';
+    for(const y of years){
+      const items = byYear[y].sort((a,b)=>a.n.passage-b.n.passage);
+      const doneCnt = items.filter(o=>state.completed[o.n.id]).length;
+      html += `<div class="year-group"><div class="year-head"><span>${y} 年</span><span class="cnt ${doneCnt===items.length?'ok':''}">${doneCnt}/${items.length}</span></div>`;
+      for(const o of items){
+        const done = !!state.completed[o.n.id];
+        const active = o.i === curIndex;
+        const topic = (o.n.topic||'').slice(0,8);
+        html += `<div class="passage-item ${active?'active':''} ${done?'done':''}" data-i="${o.i}"><span class="flag">${done?'✓':''}</span><span class="lbl">P${o.n.passage} ${esc(topic)}</span></div>`;
+      }
+      html += `</div>`;
+    }
+    document.getElementById('yearList').innerHTML = html;
+    const activeEl = document.querySelector('.passage-item.active');
+    if(activeEl && activeEl.scrollIntoView) activeEl.scrollIntoView({block:'center'});
+  }
+
+  function goTo(i){
+    if(i<0 || i>=TOTAL) return;
+    curIndex = i; selWord = null;
+    renderSidebar(); renderArticle(); renderVocabPanel(); renderQuiz(); loadNoteArea(); saveState();
+    document.getElementById('readerBody').scrollTop = 0;
+  }
+
+  /* ---------- 侧栏 / 面板 折叠 ---------- */
+  function applyUI(){
+    document.getElementById('sidebar').classList.toggle('collapsed', !state.ui.sidebar);
+    document.getElementById('panel').classList.toggle('collapsed', !state.ui.panel);
+    document.body.classList.toggle('no-hl', !state.ui.highlight);
+    document.getElementById('toggleSidebarBtn').classList.toggle('on', state.ui.sidebar);
+    document.getElementById('togglePanelBtn').classList.toggle('on', state.ui.panel);
+    document.getElementById('toggleHlBtn').classList.toggle('on', state.ui.highlight);
+    const zhBtn = document.getElementById('toggleZh');
+    zhBtn.textContent = showZh ? '隐藏精译' : '显示精译';
+    zhBtn.classList.toggle('on', showZh);
+  }
+  document.getElementById('toggleSidebarBtn').addEventListener('click', function(){
+    state.ui.sidebar = !state.ui.sidebar; saveState(); applyUI();
+  });
+  document.getElementById('togglePanelBtn').addEventListener('click', function(){
+    state.ui.panel = !state.ui.panel; saveState(); applyUI();
+  });
+  document.getElementById('toggleHlBtn').addEventListener('click', function(){
+    state.ui.highlight = !state.ui.highlight; saveState(); applyUI();
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', ()=>goTo(curIndex-1));
+  document.getElementById('nextBtn').addEventListener('click', ()=>goTo(curIndex+1));
+  document.getElementById('toggleZh').addEventListener('click', function(){
+    showZh = !showZh;
+    state.ui.showZh = showZh;
+    saveState();
+    this.textContent = showZh ? '隐藏精译' : '显示精译';
+    this.classList.toggle('on', showZh);
+    document.querySelectorAll('.sent-zh').forEach(el=>el.classList.toggle('hidden', !showZh));
+  });
+  document.getElementById('markDone').addEventListener('click', function(){
+    const note = NOTES[curIndex];
+    if(state.completed[note.id]) delete state.completed[note.id];
+    else state.completed[note.id] = Date.now();
+    saveState(); renderSidebar(); renderArticle(); renderHistory();
+  });
+  document.getElementById('yearList').addEventListener('click', e=>{
+    const item = e.target.closest('.passage-item');
+    if(item) goTo(parseInt(item.dataset.i, 10));
+  });
+  document.getElementById('readerBody').addEventListener('click', e=>{
+    const el = e.target.closest('.v, .chip');
+    if(el){
+      selectWord(el.dataset.w);
+      showWordPopover(el.dataset.w, el);
+      e.stopPropagation();
+    } else {
+      hideWordPopover();
+    }
+  });
+  document.addEventListener('click', e=>{
+    if(!e.target.closest('#popover')) hideWordPopover();
+  });
+  document.getElementById('vocabList').addEventListener('click', e=>{
+    const row = e.target.closest('.vocab-row');
+    if(row) selectWord(row.dataset.w);
+  });
+  document.querySelectorAll('.panel-tabs button').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      document.querySelectorAll('.panel-tabs button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      document.querySelectorAll('.tab-body').forEach(t=>t.classList.remove('active'));
+      const tab = document.getElementById({vocab:'vocabTab',wordbook:'wordbookTab',quiz:'quizTab',note:'noteTab',history:'historyTab'}[b.dataset.tab]);
+      tab.classList.add('active');
+      if(b.dataset.tab === 'wordbook') renderWordbook();
+      if(b.dataset.tab === 'history') renderHistory();
+    });
+  });
+  const noteArea = document.getElementById('noteArea');
+  noteArea.addEventListener('input', debounce(()=>{ if(NOTES[curIndex]) state.noteNotes[NOTES[curIndex].id] = noteArea.value; saveState(); }, 300));
+  function loadNoteArea(){ const note = NOTES[curIndex]; noteArea.value = (note && state.noteNotes[note.id]) || ''; }
+  document.addEventListener('keydown', e=>{
+    if(e.target.tagName==='TEXTAREA' || e.target.tagName==='INPUT') return;
+    if(e.key==='ArrowLeft') goTo(curIndex-1);
+    else if(e.key==='ArrowRight') goTo(curIndex+1);
+    else if(e.key==='t' || e.key==='T') document.getElementById('toggleZh').click();
+    else if(e.key==='h' || e.key==='H') document.getElementById('toggleHlBtn').click();
+  });
+  function debounce(fn, ms){ let t; return function(){ clearTimeout(t); t=setTimeout(fn, ms); }; }
+
+  /* ---------- 正文选词添加（划选英文词 → 浮动「+ 加生词」） ---------- */
+  function initFloatAdd(){
+    const floatBtn = document.createElement('button');
+    floatBtn.id = 'floatAddBtn';
+    floatBtn.textContent = '+ 加生词';
+    document.body.appendChild(floatBtn);
+
+    document.getElementById('readerBody').addEventListener('mouseup', function(){
+      setTimeout(showFloatBtn, 10);
+    });
+    document.addEventListener('mousedown', function(e){
+      if(e.target !== floatBtn){ floatBtn.style.display = 'none'; }
+    });
+    floatBtn.addEventListener('click', function(){
+      const w = floatBtn.dataset.word;
+      if(w){ addWordToBook(w); }
+      floatBtn.style.display = 'none';
+      if(window.getSelection) window.getSelection().removeAllRanges();
+    });
+
+    function showFloatBtn(){
+      const sel = window.getSelection();
+      if(!sel || sel.isCollapsed || sel.rangeCount === 0){ floatBtn.style.display = 'none'; return; }
+      const text = sel.toString().trim();
+      if(!text || !/^[A-Za-z][A-Za-z'\u2019\- ]{0,58}$/.test(text)){ floatBtn.style.display = 'none'; return; }
+      const range = sel.getRangeAt(0);
+      let el = range.commonAncestorContainer;
+      if(el.nodeType !== 1) el = el.parentElement;
+      if(!el || !el.closest('.sent-en')){ floatBtn.style.display = 'none'; return; }
+      const rect = range.getBoundingClientRect();
+      floatBtn.dataset.word = text;
+      floatBtn.style.display = 'block';
+      floatBtn.style.left = Math.max(8, rect.left + rect.width/2 - 35) + 'px';
+      floatBtn.style.top = Math.min(rect.bottom + 8, window.innerHeight - 40) + 'px';
+    }
+  }
+
+  /* ---------- 点击高亮词 → 原地小弹窗（快速加生词） ---------- */
+  let popoverEl = null;
+  function showWordPopover(word, anchorEl){
+    hideWordPopover();
+    const k = vKey(word);
+    const info = WORD_INDEX[k];
+    const custom = state.customWords[k];
+    const d = info ? info.d : (custom ? custom.d : '');
+    const inWB = inWordbook(word);
+    const needMeaning = !d;
+    popoverEl = document.createElement('div');
+    popoverEl.id = 'popover';
+    popoverEl.innerHTML = `
+      <div class="pop-word">${esc(word)}</div>
+      <div class="pop-d">${d ? esc(d) : '<span style="color:var(--text3)">（暂无释义）</span>'}</div>
+      ${needMeaning ? `<button class="pop-meaning">补释义</button>` : ''}
+      <button class="pop-add ${inWB?'added':''}">${inWB?'★ 已在生词本':'☆ 加入生词本'}</button>`;
+    document.body.appendChild(popoverEl);
+    const rect = anchorEl.getBoundingClientRect();
+    popoverEl.style.left = Math.max(8, Math.min(rect.left, window.innerWidth - 236)) + 'px';
+    popoverEl.style.top = Math.min(rect.bottom + 6, window.innerHeight - 150) + 'px';
+    popoverEl.querySelector('.pop-add').addEventListener('click', function(e){
+      e.stopPropagation();
+      if(inWordbook(word)){ toggleWordbook(word); toast('已移出生词本'); }
+      else addWordToBook(word);
+      hideWordPopover();
+      renderVocabDetail();
+    });
+    const pm = popoverEl.querySelector('.pop-meaning');
+    if(pm) pm.addEventListener('click', function(e){
+      e.stopPropagation();
+      hideWordPopover();
+      promptCustomMeaning(word);
+    });
+  }
+  function hideWordPopover(){
+    if(popoverEl){ popoverEl.remove(); popoverEl = null; }
+  }
+
+  function init(){
+    applyUI();
+    buildWordIndex();
+    initFloatAdd();
+    renderSidebar(); renderArticle(); renderVocabPanel(); renderQuiz(); renderWordbook(); renderHistory(); loadNoteArea(); updateStats();
+  }
+  init();
+})();
+</script>
+</body>
+</html>
